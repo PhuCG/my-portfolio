@@ -52,9 +52,8 @@ app.*.map.json
 .docs/
 .flutter_sdk/
 
-# Vercel local config (contains project ID / org ID - use GitHub Secrets instead)
-.vercel/
-.vercel
+# Wrangler local state
+.wrangler/
 .env*.local
 
 my_cv/

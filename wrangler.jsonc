@@ -1,0 +1,18 @@
+{
+  // Cloudflare Workers static assets — serves the Flutter web build.
+  // Deployed by .github/workflows/deploy.yml (or locally: `npx wrangler deploy` after `flutter build web`).
+  "$schema": "https://unpkg.com/wrangler@4.169.1/config-schema.json",
+  "name": "phucg-portfolio",
+  "account_id": "8b2d7e4dc33bf0e8f03dc971ec5b2278",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./build/web",
+    "not_found_handling": "single-page-application"
+  },
+  // Custom domain: Cloudflare creates the DNS record + certificate on deploy.
+  "routes": [
+    { "pattern": "phucg.cg-solo.space", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": true
+}

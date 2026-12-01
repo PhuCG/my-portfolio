@@ -168,7 +168,7 @@ class PortfolioData {
         'Vercel',
         'Cursor IDE',
       ],
-      url: 'https://phucg.vercel.app',
+      url: 'https://phucg.cg-solo.space',
       impact: 'AI Vibe-Coded  ·  Custom Design System  ·  Vercel CI/CD',
       vaporwaveTagline: 'THE DEVELOPER WHO SHIPS THEIR OWN AESTHETIC',
     ),
@@ -256,7 +256,7 @@ class PortfolioData {
       isHighlighted: true,
     ),
     TimelineEntry(
-      period: '2023 — PRESENT',
+      period: '2023 — 2025',
       role: 'Flutter Developer',
       company: 'Cita AI (Startup)',
       url: 'https://citaspeak.com/',
