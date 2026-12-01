@@ -2,9 +2,15 @@ name: Build & Deploy to Cloudflare
 
 on:
   push:
-    branches: [main]
+    branches: [main]   # merge into main  -> production deploy
+    tags: ['v*']       # push tag v1.2.3  -> production deploy
   pull_request:
-    branches: [main]
+    branches: [main]   # PR               -> preview URL (pr-<number>)
+  workflow_dispatch:   # "Run workflow" button in GitHub Actions
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
@@ -40,8 +46,8 @@ jobs:
           wranglerVersion: "4.169.1"
           command: versions upload --preview-alias pr-${{ github.event.pull_request.number }}
 
-      - name: Deploy Production (main branch)
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+      - name: Deploy Production (main / tag / manual)
+        if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
