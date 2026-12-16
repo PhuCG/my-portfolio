@@ -5,7 +5,7 @@ import '../../../../shared/ui/eyebrow.dart';
 import '../../../../shared/ui/reveal.dart';
 import '../../../../shared/ui/section_shell.dart';
 import '../../data/content.dart';
-import 'about/balanced_text.dart';
+import 'package:portfolio/shared/ui/balanced_text.dart';
 import 'about/photo_grid.dart';
 
 /// About (HANDOFF §4.8): `bgAlt`, two columns centred vertically (gap 72).

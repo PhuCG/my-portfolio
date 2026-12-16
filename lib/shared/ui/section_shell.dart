@@ -18,6 +18,9 @@ class SectionShell extends StatelessWidget {
   final Widget child;
   final Color? color;
   final Decoration? decoration;
+
+  /// Outer width of the column *including* the gutters, like the
+  /// wireframe's `.wrap` (1160 → 1112 of content).
   final double? padTop;
   final double? padBottom;
   final double maxWidth;
@@ -34,7 +37,8 @@ class SectionShell extends StatelessWidget {
           Layout.gutter, padTop ?? pad, Layout.gutter, padBottom ?? pad),
       child: Center(
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: maxWidth),
+          constraints:
+              BoxConstraints(maxWidth: maxWidth - Layout.gutter * 2),
           child: child,
         ),
       ),
@@ -45,5 +49,5 @@ class SectionShell extends StatelessWidget {
 /// Width of the content column for the current viewport.
 double contentWidth(BuildContext context) {
   final w = MediaQuery.sizeOf(context).width - Layout.gutter * 2;
-  return w.clamp(0, Layout.maxWidth).toDouble();
+  return w.clamp(0, Layout.maxWidth - Layout.gutter * 2).toDouble();
 }

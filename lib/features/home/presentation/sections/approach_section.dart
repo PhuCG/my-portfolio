@@ -19,11 +19,8 @@ class ApproachSection extends StatelessWidget {
     final left = Reveal(child: _Layers(a));
     final right = Reveal(child: _LoopCard(a.m('loop')));
 
-    // SectionShell constrains the column to 1160 *inside* its 24 gutters;
-    // the wireframe's `.wrap` is 1160 including them (content 1112).
     return SectionShell(
       color: C.bg,
-      maxWidth: Layout.maxWidth - Layout.gutter * 2,
       child: Bp.isLg(w)
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

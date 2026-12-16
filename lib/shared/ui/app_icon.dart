@@ -31,7 +31,9 @@ class AppIcon extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           borderRadius: r,
-          border: ring == null ? null : Border.all(color: ring!, width: 2),
+          boxShadow: ring == null
+              ? null
+              : [BoxShadow(color: ring!, spreadRadius: 2)],
         ),
         foregroundDecoration: BoxDecoration(
           borderRadius: r,

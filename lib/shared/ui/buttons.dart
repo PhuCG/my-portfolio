@@ -34,6 +34,7 @@ class PillButton extends StatelessWidget {
     this.url,
     this.icon,
     this.compact = false,
+    this.focusColor,
   }) : assert(onTap != null || url != null);
 
   final String label;
@@ -46,6 +47,9 @@ class PillButton extends StatelessWidget {
 
   /// Header size (38).
   final bool compact;
+
+  /// Overrides the focus ring colour (use C.inverseInk on dark blocks).
+  final Color? focusColor;
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +96,7 @@ class PillButton extends StatelessWidget {
     final h = compact ? 38.0 : 50.0;
     return Interactive(
       onTap: tap,
-      focusColor: ring,
+      focusColor: focusColor ?? ring,
       isButton: !isLink,
       builder: (ctx, hovered) => Lift(
         lifted: hovered,
@@ -146,13 +150,18 @@ class ArrowLink extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                label,
-                style: T.meta(size: 14.5, weight: 500, color: C.accentInk)
-                    .copyWith(
-                  decoration:
-                      hovered ? TextDecoration.underline : TextDecoration.none,
-                  decorationColor: C.accentInk,
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: T.meta(size: 14.5, weight: 500, color: C.accentInk)
+                      .copyWith(
+                    decoration: hovered
+                        ? TextDecoration.underline
+                        : TextDecoration.none,
+                    decorationColor: C.accentInk,
+                  ),
                 ),
               ),
               const SizedBox(width: 4),

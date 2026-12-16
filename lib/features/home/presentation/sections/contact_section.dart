@@ -5,7 +5,7 @@ import '../../../../shared/ui/buttons.dart';
 import '../../../../shared/ui/interactive.dart';
 import '../../../../shared/ui/links.dart';
 import '../../data/content.dart';
-import 'about/balanced_text.dart';
+import 'package:portfolio/shared/ui/balanced_text.dart';
 
 /// Contact + footer (HANDOFF §4.9): `inverse` with an accent halo, big H2
 /// (64 → 34, ~14 ch per line), lead, buttons, then the footer row inside
@@ -30,7 +30,8 @@ class ContactSection extends StatelessWidget {
       if (resolveHref(d.m('primaryCta').s('href')) case final url?)
         PillButton(
           label: d.m('primaryCta').s('label'),
-          variant: PillVariant.primaryOnDark,
+          variant: PillVariant.primary,
+          focusColor: C.inverseInk,
           url: url,
         ),
       // "Download CV" stays hidden until the file exists (resolveHref → null).
@@ -49,7 +50,8 @@ class ContactSection extends StatelessWidget {
             Layout.gutter, 112, Layout.gutter, 40),
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: Layout.maxWidth),
+            constraints: const BoxConstraints(
+                maxWidth: Layout.maxWidth - Layout.gutter * 2),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

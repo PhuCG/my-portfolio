@@ -22,7 +22,7 @@ class Eyebrow extends StatelessWidget {
             shape: BoxShape.circle,
           ),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: 8),
         Flexible(
           child: Text(
             text.toUpperCase(),
