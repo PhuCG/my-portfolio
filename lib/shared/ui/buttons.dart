@@ -105,6 +105,7 @@ class PillButton extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 44),
           child: Center(
+            widthFactor: 1,
             heightFactor: 1,
             child: Container(
               height: h,

@@ -29,7 +29,10 @@ class _TechBandState extends State<TechBand> {
     final tech = site.m('tech');
     final rows = [
       for (final r in (tech['rows'] as List))
-        [for (final it in (r as List)) _TechItem((it as List)[0] as String, it[1] as String?)],
+        [
+          for (final it in (r as List))
+            _TechItem((it as List)[0] as String, it[1] as String?),
+        ],
     ];
     final still = reducedMotion(context);
 
@@ -53,44 +56,57 @@ class _TechBandState extends State<TechBand> {
       );
     } else {
       final stopped = _paused || _hover;
-      body = Stack(
-        children: [
-          MouseRegion(
-            onEnter: (_) => setState(() => _hover = true),
-            onExit: (_) => setState(() => _hover = false),
-            child: Column(
-              children: [
-                for (var i = 0; i < rows.length; i++) ...[
-                  if (i > 0) const SizedBox(height: 14),
-                  Marquee(
-                    height: _rowHeight,
-                    loop: Duration(seconds: i.isEven ? 60 : 72),
-                    reverse: i.isOdd,
-                    gap: 40,
-                    paused: stopped,
-                    pauseOnHover: false,
-                    fadeEdges: false,
-                    children: rows[i],
-                  ),
-                ],
-              ],
-            ),
-          ),
-          Positioned(
-            right: 16,
-            top: 0,
-            bottom: 0,
-            child: Center(
-              child: _PauseToggle(
-                paused: _paused,
-                pauseLabel: tech.s('pauseLabel'),
-                playLabel: tech.s('playLabel'),
-                onTap: () => setState(() => _paused = !_paused),
-              ),
-            ),
-          ),
-        ],
+      final toggle = _PauseToggle(
+        paused: _paused,
+        pauseLabel: tech.s('pauseLabel'),
+        playLabel: tech.s('playLabel'),
+        onTap: () => setState(() => _paused = !_paused),
       );
+      final band = MouseRegion(
+        onEnter: (_) => setState(() => _hover = true),
+        onExit: (_) => setState(() => _hover = false),
+        child: Column(
+          children: [
+            for (var i = 0; i < rows.length; i++) ...[
+              if (i > 0) const SizedBox(height: 14),
+              Marquee(
+                height: _rowHeight,
+                loop: Duration(seconds: i.isEven ? 60 : 72),
+                reverse: i.isOdd,
+                gap: 40,
+                paused: stopped,
+                pauseOnHover: false,
+                fadeEdges: false,
+                children: rows[i],
+              ),
+            ],
+          ],
+        ),
+      );
+      // On phones the toggle sits under the rows so it never covers a name.
+      body = Bp.isSm(MediaQuery.sizeOf(context).width)
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                band,
+                const SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.only(right: Layout.gutter),
+                  child: toggle,
+                ),
+              ],
+            )
+          : Stack(
+              children: [
+                band,
+                Positioned(
+                  right: 16,
+                  top: 0,
+                  bottom: 0,
+                  child: Center(child: toggle),
+                ),
+              ],
+            );
     }
 
     return Semantics(
@@ -164,11 +180,16 @@ class _PauseToggle extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SvgIcon(uiIcon(paused ? 'play' : 'pause'),
-                    size: 14, color: C.ink2),
+                SvgIcon(
+                  uiIcon(paused ? 'play' : 'pause'),
+                  size: 14,
+                  color: C.ink2,
+                ),
                 const SizedBox(width: 6),
-                Text(label,
-                    style: T.style(13, weight: 500, height: 1, color: C.ink2)),
+                Text(
+                  label,
+                  style: T.style(13, weight: 500, height: 1, color: C.ink2),
+                ),
               ],
             ),
           ),
