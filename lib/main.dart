@@ -1,41 +1,29 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'core/design_system/app_theme.dart';
-import 'features/home/presentation/views/home_view.dart';
+import 'package:flutter/semantics.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 
-/// Controls app-wide theme mode (dark / light toggle).
-/// Toggle via: ref.read(themeModeProvider.notifier).toggle()
-class ThemeModeNotifier extends Notifier<ThemeMode> {
-  @override
-  ThemeMode build() => ThemeMode.dark;
-
-  void toggle() =>
-      state = state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
-
-  void setMode(ThemeMode mode) => state = mode;
-}
-
-final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
-  ThemeModeNotifier.new,
-);
+import 'core/theme/app_theme.dart';
+import 'features/home/data/content.dart';
+import 'features/home/presentation/home_view.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ProviderScope(child: PortfolioApp()));
+  VisibilityDetectorController.instance.updateInterval =
+      const Duration(milliseconds: 80);
+  if (kIsWeb) SemanticsBinding.instance.ensureSemantics();
+  runApp(const PortfolioApp());
 }
 
-class PortfolioApp extends ConsumerWidget {
+class PortfolioApp extends StatelessWidget {
   const PortfolioApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final themeMode = ref.watch(themeModeProvider);
+  Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Nguyen Trong Phu | Flutter Developer',
+      title: site.m('meta').s('title'),
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: themeMode,
+      theme: AppTheme.light,
       home: const HomeView(),
     );
   }
