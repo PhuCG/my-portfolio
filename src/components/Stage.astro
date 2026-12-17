@@ -1,0 +1,29 @@
+---
+import Browser from './Browser.astro';
+import Phone from './Phone.astro';
+import Img from './Img.astro';
+interface Props { v: any }
+const { v } = Astro.props;
+const vis = v.visual;
+// Stage column is at most ~560 px wide on desktop.
+const stageVw = '(max-width: 980px) calc(100vw - 80px), 540px';
+---
+{vis.layout === 'browser+phone' && (
+  <div class="stage" style={`--stage:${vis.stageColor}`}>
+    <Browser src={vis.web.src} alt={vis.web.alt} label={vis.browserLabel} sizes="(max-width: 980px) 80vw, 440px" />
+    <Phone src={vis.phone.src} alt={vis.phone.alt} frame={vis.phone.frame} statusBar={vis.phone.statusBar} sizes="(max-width: 980px) 25vw, 140px" />
+  </div>
+)}
+{vis.layout === 'pos-stage' && (
+  <div class:list={['stage', 'pos', vis.glow && 'glow']} style={`--stage:${vis.stageColor}`}>
+    <div class="tablet">
+      <div class="frame"><div class="scr">
+        <Img src={vis.tablet.src} alt={vis.tablet.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 980px) 73vw, 400px" />
+      </div></div>
+    </div>
+    <div class="slip">
+      <Img src={vis.slip.src} alt={vis.slip.alt} widths={[200, 360, 520]} sizes="(max-width: 980px) 21vw, 120px" />
+    </div>
+    <Phone src={vis.phone.src} alt={vis.phone.alt} frame={vis.phone.frame} statusBar={vis.phone.statusBar} class="c" sizes="(max-width: 980px) 17vw, 100px" />
+  </div>
+)}

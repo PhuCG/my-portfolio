@@ -1,0 +1,10 @@
+---
+/** Browser frame with a title pill; the capture is cropped from its top left. */
+import Img from './Img.astro';
+interface Props { src: string; alt?: string; label: string; class?: string; sizes: string; eager?: boolean }
+const { src, alt = '', label, class: cls, sizes, eager } = Astro.props;
+---
+<div class:list={['browser', cls]}>
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{label}</span></div>
+  <Img src={src} alt={alt} widths={[480, 800, 1200, 1600]} sizes={sizes} eager={eager} />
+</div>

@@ -1,0 +1,1154 @@
+{
+  "meta": {
+    "title": "Phu Nguyen — Software Engineer",
+    "description": "Software engineer in Ho Chi Minh City building mobile apps, web consoles and the backends behind them, with AI in the workflow.",
+    "ogImage": "assets/portfolio/og.png"
+  },
+  "links": {
+    "email": "mailto:nguyentrongphu143@gmail.com",
+    "github": "https://github.com/PhuCG",
+    "linkedin": "https://www.linkedin.com/in/phu-nguyen-8abbab36a/",
+    "cv": "assets/portfolio/Phu-Nguyen-CV.pdf"
+  },
+  "header": {
+    "brand": "Phu Nguyen",
+    "nav": [
+      {
+        "label": "Work",
+        "target": "work"
+      },
+      {
+        "label": "Approach",
+        "target": "approach"
+      },
+      {
+        "label": "Experience",
+        "target": "path"
+      },
+      {
+        "label": "About",
+        "target": "about"
+      }
+    ],
+    "cta": {
+      "label": "Get in touch",
+      "target": "contact"
+    }
+  },
+  "hero": {
+    "eyebrow": "Software Engineer · Ho Chi Minh City",
+    "headline": "I build the app, the web and the backend behind it.",
+    "lead": "Three years shipping products for Korean and Vietnamese companies. I started in mobile and now work across the stack, with AI agents doing the typing and tests deciding what ships.",
+    "primaryCta": {
+      "label": "See selected work",
+      "target": "work"
+    },
+    "secondaryCta": {
+      "label": "Download CV",
+      "href": "links.cv"
+    },
+    "clientsLabel": "Built for",
+    "clients": [
+      {
+        "name": "Lotte Mart",
+        "icon": "assets/portfolio/app-icons/lotte-mart.webp"
+      },
+      {
+        "name": "Goobne",
+        "icon": "assets/portfolio/app-icons/goobne.webp"
+      },
+      {
+        "name": "Play In The Box",
+        "icon": "assets/portfolio/app-icons/play-in-the-box.webp"
+      },
+      {
+        "name": "Signal Saigon",
+        "icon": "assets/portfolio/app-icons/signal-saigon.webp"
+      },
+      {
+        "name": "Goobnemall",
+        "icon": "assets/portfolio/app-icons/goobnemall.webp"
+      },
+      {
+        "name": "Dhuman",
+        "icon": "assets/portfolio/app-icons/dhuman.webp"
+      },
+      {
+        "name": "Kobap",
+        "icon": "assets/portfolio/app-icons/kobap.webp"
+      },
+      {
+        "name": "Cita AI",
+        "icon": "assets/portfolio/app-icons/cita-ai.webp"
+      },
+      {
+        "name": "Dicamon",
+        "icon": "assets/portfolio/app-icons/dicamon.webp"
+      }
+    ],
+    "quick": [
+      {
+        "value": "3+ years",
+        "label": "in production"
+      },
+      {
+        "value": "12",
+        "label": "products shipped"
+      },
+      {
+        "value": "4 layers",
+        "label": ": mobile, web, backend, AI"
+      }
+    ],
+    "cluster": {
+      "browser": {
+        "src": "assets/portfolio/projects/lotte-mart-web.webp",
+        "label": "Lotte Mart · DMS web"
+      },
+      "phones": [
+        {
+          "src": "assets/portfolio/projects/play-in-the-box-app-home.webp",
+          "statusBar": {
+            "bg": "#000000",
+            "fg": "#ffffff"
+          },
+          "frame": "silver"
+        },
+        {
+          "src": "assets/portfolio/projects/signal-saigon-mobile.webp",
+          "statusBar": {
+            "bg": "#1c1716",
+            "fg": "#ffffff"
+          },
+          "frame": "graphite"
+        }
+      ],
+      "chips": [
+        {
+          "icon": "assets/portfolio/app-icons/goobne.webp",
+          "value": "99.5%+",
+          "label": "crash-free users"
+        },
+        {
+          "badge": "AI",
+          "value": "78 evals",
+          "label": "gate the bot"
+        }
+      ],
+      "tilt": {
+        "browser": "rotateY(-14deg) rotateX(6deg)",
+        "phones": [
+          -6,
+          5
+        ]
+      }
+    }
+  },
+  "impact": {
+    "label": "After launch",
+    "items": [
+      {
+        "value": "79",
+        "suffix": "K",
+        "countUp": true,
+        "label": "monthly users on Goobne Chicken at its July 2026 peak",
+        "source": "Goobne Chicken",
+        "icon": "assets/portfolio/app-icons/goobne.webp"
+      },
+      {
+        "value": "59",
+        "suffix": "K",
+        "countUp": true,
+        "label": "monthly users on Play In The Box at the peak of its biggest drop",
+        "source": "Play In The Box",
+        "icon": "assets/portfolio/app-icons/play-in-the-box.webp"
+      },
+      {
+        "value": "141",
+        "suffix": "×",
+        "countUp": true,
+        "label": "the forecast for weekly users, on that drop’s launch day",
+        "source": "Play In The Box",
+        "icon": "assets/portfolio/app-icons/play-in-the-box.webp"
+      },
+      {
+        "value": "118→27",
+        "countUp": false,
+        "label": "chats handed to a human once the Claude bot shipped",
+        "source": "Signal Saigon",
+        "icon": "assets/portfolio/app-icons/signal-saigon.webp"
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "Selected work",
+    "headline": "Three products, each across more than one layer.",
+    "featured": [
+      {
+        "id": "lotte-mart",
+        "title": "Lotte Mart",
+        "body": "Online orders picked, packed and dispatched from the supermarket floor. I worked across the system rather than one app: the picker and driver apps, the order service, the DMS web admin and its backend.",
+        "facts": [
+          {
+            "value": "5",
+            "label": "codebases I shipped code in"
+          },
+          {
+            "value": "2",
+            "label": "staff apps on the shop floor"
+          },
+          {
+            "value": "130+",
+            "label": "test files shipped with my changes"
+          }
+        ],
+        "layers": [
+          "Mobile",
+          "Web",
+          "Backend"
+        ],
+        "link": null,
+        "linkFallback": "Internal staff tools",
+        "visual": {
+          "layout": "browser+phone",
+          "tone": "light",
+          "side": "left",
+          "browserLabel": "Lotte Mart · DMS web",
+          "web": {
+            "src": "assets/portfolio/projects/lotte-mart-web.webp",
+            "alt": "Lotte Mart DMS web admin, order figures blurred"
+          },
+          "phone": {
+            "src": "assets/portfolio/projects/lotte-mart-picker.webp",
+            "alt": "Lotte Mart picker app dashboard, order details blurred",
+            "statusBar": {
+              "bg": "#ffffff",
+              "fg": "#111111"
+            },
+            "frame": "graphite"
+          },
+          "stageColor": "#F3E4E0",
+          "tilt": {
+            "browser": "rotateY(-11deg) rotateX(4deg)",
+            "phone": 4
+          }
+        },
+        "icon": "assets/portfolio/app-icons/lotte-mart.webp",
+        "subtitle": "Retail · Vietnam · in-store fulfilment for online orders",
+        "role": "Software Engineer, mobile to backend",
+        "timeline": "Oct 2026 – now",
+        "outcome": "Merged into Lotte’s own development line after on-site test rounds with their team. It runs beside the old flow behind a per-store switch.",
+        "viz": {
+          "type": "system-map",
+          "label": "Where my code runs",
+          "note": "5 codebases",
+          "nodes": [
+            {
+              "name": "Picker app",
+              "layer": "Mobile",
+              "icon": "flutter"
+            },
+            {
+              "name": "Driver app",
+              "layer": "Mobile",
+              "icon": "flutter"
+            },
+            {
+              "name": "DMS web",
+              "layer": "Web",
+              "icon": "vuedotjs"
+            },
+            {
+              "name": "Order service",
+              "layer": "Backend",
+              "icon": "laravel"
+            },
+            {
+              "name": "DMS backend",
+              "layer": "Backend",
+              "icon": "laravel"
+            }
+          ]
+        },
+        "columns": [
+          {
+            "label": "Mobile",
+            "title": "Picker and driver apps",
+            "body": "Scanning, shelf put-away and packer hand-off on the shop floor. A setting that cannot be read shows as Unknown, never Off.",
+            "tags": [
+              [
+                "Flutter",
+                "flutter"
+              ],
+              [
+                "GetX",
+                null
+              ],
+              [
+                "Dio",
+                null
+              ],
+              [
+                "FCM",
+                "firebase"
+              ]
+            ]
+          },
+          {
+            "label": "Web",
+            "title": "DMS web admin",
+            "body": "The whole admin made usable on phones in one pass, and manual assignment for store coordinators.",
+            "tags": [
+              [
+                "Vue 3",
+                "vuedotjs"
+              ],
+              [
+                "Vuetify",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Backend",
+            "title": "Order service and DMS backend",
+            "body": "Picking and packing rules, and the store switches that let the new flow run beside the old one.",
+            "tags": [
+              [
+                "Laravel",
+                "laravel"
+              ],
+              [
+                "Lumen",
+                null
+              ],
+              [
+                "Redis",
+                "redis"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "play-in-the-box",
+        "title": "Play In The Box",
+        "body": "A collectibles store with raffles and pop-ups. I own the shopping app and wrote the in-store POS: entry by QR, pickup by scan, raffle wins on their own slip.",
+        "facts": [
+          {
+            "value": "59K",
+            "label": "monthly app users at the peak of the drop"
+          },
+          {
+            "value": "7+",
+            "label": "payment gateways in the app"
+          },
+          {
+            "value": "215/295",
+            "label": "POS commits are mine"
+          }
+        ],
+        "layers": [
+          "Mobile",
+          "Web",
+          "Backend"
+        ],
+        "link": {
+          "label": "playinthebox.co.kr",
+          "url": "https://playinthebox.co.kr"
+        },
+        "visual": {
+          "layout": "pos-stage",
+          "tone": "dark",
+          "side": "right",
+          "glow": true,
+          "stageColor": "linear-gradient(160deg,#1c2652 0%,#0e1430 55%,#090d1f 100%)",
+          "tablet": {
+            "src": "assets/portfolio/projects/play-in-the-box-pos.webp",
+            "alt": "Play In The Box point-of-sale app on an iPad: product grid and a cart with a Draw prize line",
+            "frame": "silver",
+            "tilt": "rotateY(-9deg) rotateX(4deg)"
+          },
+          "slip": {
+            "src": "assets/portfolio/projects/play-in-the-box-slip.webp",
+            "alt": "Printed pickup slip with in-store pickup, reserved shipping and DRAW bands",
+            "rotate": 6
+          },
+          "phone": {
+            "src": "assets/portfolio/projects/play-in-the-box-app-home.webp",
+            "alt": "Play In The Box app home screen",
+            "frame": "silver",
+            "rotate": -7,
+            "statusBar": {
+              "bg": "#000000",
+              "fg": "#ffffff"
+            }
+          }
+        },
+        "icon": "assets/portfolio/app-icons/play-in-the-box.webp",
+        "subtitle": "Collectibles · Korea and five more markets",
+        "role": "Software Engineer, main author of the POS",
+        "timeline": "Mar 2026 – now",
+        "outcome": "The Toy Story × PEACEMINUSONE drop took the app from near zero to its peak in two months, and the POS ran the pop-up counter.",
+        "viz": {
+          "type": "area-chart",
+          "label": "Monthly app users, 2026",
+          "note": "peak 59K · 30 Aug",
+          "marker": "launch · 25 Jun",
+          "axis": [
+            "Jan",
+            "Apr",
+            "Jul",
+            "Oct"
+          ],
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.48,
+              0
+            ],
+            [
+              0.5,
+              0.11
+            ],
+            [
+              0.55,
+              0.33
+            ],
+            [
+              0.6,
+              0.58
+            ],
+            [
+              0.635,
+              0.66
+            ],
+            [
+              0.66,
+              0.88
+            ],
+            [
+              0.69,
+              1
+            ],
+            [
+              0.715,
+              0.8
+            ],
+            [
+              0.755,
+              0.41
+            ],
+            [
+              0.79,
+              0.2
+            ],
+            [
+              0.85,
+              0.1
+            ],
+            [
+              0.92,
+              0.05
+            ],
+            [
+              1,
+              0.04
+            ]
+          ],
+          "alt": "Monthly app users in 2026: near zero until late June, rising to 59 thousand on 30 August, then falling to about 3 thousand by December"
+        },
+        "columns": [
+          {
+            "label": "In store",
+            "title": "POS tablet app and pickup slips",
+            "body": "RFID and barcode sales, QR entry control, pickup slips printed over raw ESC/POS, fixes shipped over the air.",
+            "tags": [
+              [
+                "Flutter",
+                "flutter"
+              ],
+              [
+                "Bloc",
+                null
+              ],
+              [
+                "Retrofit",
+                null
+              ],
+              [
+                "Shorebird",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Mobile",
+            "title": "Shopping app",
+            "body": "A two-way JS bridge with 15+ native handlers, 7+ payment gateways and five social sign-ins.",
+            "tags": [
+              [
+                "Flutter",
+                "flutter"
+              ],
+              [
+                "GetX",
+                null
+              ],
+              [
+                "Firebase",
+                "firebase"
+              ]
+            ]
+          },
+          {
+            "label": "Web and backend",
+            "title": "Admin and API",
+            "body": "Raffle and gacha operations, store-scoped permissions, stock import that is safe to run twice.",
+            "tags": [
+              [
+                "React",
+                "react"
+              ],
+              [
+                "NestJS",
+                "nestjs"
+              ],
+              [
+                "PostgreSQL",
+                "postgresql"
+              ],
+              [
+                "Next.js",
+                "nextdotjs"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "signal-saigon",
+        "title": "Signal Saigon",
+        "body": "A booking site with AI around it: a Claude bot that answers customers from live event data, an image studio for event artwork, and bank-feed payments.",
+        "facts": [
+          {
+            "value": "78",
+            "label": "eval cases gate the bot"
+          },
+          {
+            "value": "3",
+            "label": "versions of the bot’s facts contract"
+          },
+          {
+            "value": "7th",
+            "label": "event on sale through it now"
+          }
+        ],
+        "layers": [
+          "Web",
+          "Backend",
+          "AI"
+        ],
+        "link": {
+          "label": "signal.yeong.vn",
+          "url": "https://signal.yeong.vn"
+        },
+        "visual": {
+          "layout": "browser+phone",
+          "tone": "light",
+          "side": "left",
+          "browserLabel": "signal.yeong.vn",
+          "web": {
+            "src": "assets/portfolio/projects/signal-saigon-web.webp",
+            "alt": "Signal Saigon home page with the next event countdown"
+          },
+          "phone": {
+            "src": "assets/portfolio/projects/signal-saigon-mobile.webp",
+            "alt": "Signal Saigon on a phone",
+            "statusBar": {
+              "bg": "#1c1716",
+              "fg": "#ffffff"
+            },
+            "frame": "graphite"
+          },
+          "stageColor": "#E8DFD0",
+          "tilt": {
+            "browser": "rotateY(-11deg) rotateX(4deg)",
+            "phone": 4
+          }
+        },
+        "icon": "assets/portfolio/app-icons/signal-saigon.webp",
+        "subtitle": "Events · Vietnam",
+        "role": "Full-stack engineer, half of all commits",
+        "timeline": "Jun 2026 – now",
+        "outcome": "Staff answer far fewer messages by hand, deposits confirm themselves from the bank feed, and the seventh event is on sale through the site.",
+        "viz": {
+          "type": "bars",
+          "label": "Chats handed to a human, of 258",
+          "note": "−77%",
+          "rows": [
+            [
+              "Before",
+              118,
+              false
+            ],
+            [
+              "After",
+              27,
+              true
+            ]
+          ]
+        },
+        "columns": [
+          {
+            "label": "AI",
+            "title": "Customer bot",
+            "body": "A versioned, read-only facts API, so the bot answers from live data instead of from its prompt.",
+            "tags": [
+              [
+                "Claude API",
+                "claude"
+              ],
+              [
+                "Eval sets",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "AI",
+            "title": "Image studio",
+            "body": "Claude plans the prompt, Higgsfield renders, Claude grades the result. The rules live in code.",
+            "tags": [
+              [
+                "Claude API",
+                "claude"
+              ],
+              [
+                "Higgsfield",
+                null
+              ]
+            ]
+          },
+          {
+            "label": "Web and backend",
+            "title": "Booking and payments",
+            "body": "An idempotent bank-feed webhook, Zalo notifications and a promo-code pricing engine.",
+            "tags": [
+              [
+                "Next.js 16",
+                "nextdotjs"
+              ],
+              [
+                "Prisma",
+                "prisma"
+              ],
+              [
+                "PostgreSQL",
+                "postgresql"
+              ],
+              [
+                "SePay",
+                null
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "moreTitle": "More work",
+    "more": [
+      {
+        "id": "goobne",
+        "span": 2,
+        "icons": [
+          "assets/portfolio/app-icons/goobne.webp",
+          "assets/portfolio/app-icons/goobnemall.webp",
+          "assets/portfolio/app-icons/dhuman.webp"
+        ],
+        "title": "Goobne, Goobnemall & Dhuman",
+        "meta": "Main mobile developer · Oct 2025 – now",
+        "body": "Three live Korean shopping apps on one Flutter shell I built and maintain: payment hand-offs to bank apps, five sign-ins, rich push, a background step counter.",
+        "big": [
+          [
+            "79K",
+            "monthly users at peak"
+          ],
+          [
+            "99.5%+",
+            "crash-free users"
+          ],
+          [
+            "#1",
+            "contributor on all four repos"
+          ]
+        ],
+        "result": "Releases go from a git tag to TestFlight on their own.",
+        "tags": [
+          [
+            "Flutter",
+            "flutter"
+          ],
+          [
+            "GetX",
+            null
+          ],
+          [
+            "InAppWebView",
+            null
+          ],
+          [
+            "Firebase",
+            "firebase"
+          ],
+          [
+            "Kakao SDK",
+            null
+          ],
+          [
+            "GitHub Actions",
+            "githubactions"
+          ]
+        ],
+        "link": {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=kr.co.goobne.chicken"
+        }
+      },
+      {
+        "id": "vms-kobap",
+        "icons": [
+          "assets/portfolio/app-icons/kobap.webp"
+        ],
+        "title": "VMS & Kobap",
+        "meta": "Full-stack engineer · Feb 2026 – now",
+        "body": "Order hub and till for a Korean food group: five order channels on one store pad, three courier services.",
+        "result": "My Android reader runs in a live store, capturing orders from three marketplaces that offer no API.",
+        "tags": [
+          [
+            "Django",
+            "django"
+          ],
+          [
+            "React",
+            "react"
+          ],
+          [
+            "Kotlin",
+            "kotlin"
+          ],
+          [
+            "NestJS",
+            "nestjs"
+          ]
+        ],
+        "link": null
+      },
+      {
+        "id": "saramin",
+        "icons": [],
+        "monogram": "R",
+        "title": "Recruitment platform",
+        "meta": "Full-stack engineer · Jul – Oct 2026",
+        "body": "Sign-up, employer console and back office for a Korean job portal entering Vietnam.",
+        "result": "Delivered through to the launch phase.",
+        "tags": [
+          [
+            "Next.js 16",
+            "nextdotjs"
+          ],
+          [
+            "Spring Boot 4",
+            "springboot"
+          ],
+          [
+            "PostgreSQL",
+            "postgresql"
+          ],
+          [
+            "Redis",
+            "redis"
+          ]
+        ],
+        "link": null
+      },
+      {
+        "id": "bb-com",
+        "icons": [
+          "assets/portfolio/app-icons/bb-com.webp"
+        ],
+        "title": "bb-com",
+        "meta": "Engineer, desktop and mobile · Oct 2026 – now",
+        "body": "The company’s own team chat on desktop, phone and web, with a screenshot editor and OCR built in.",
+        "result": "Used every day across the company in place of Slack.",
+        "tags": [
+          [
+            "Electron",
+            "electron"
+          ],
+          [
+            "Expo",
+            "expo"
+          ],
+          [
+            "NestJS",
+            "nestjs"
+          ],
+          [
+            "Prisma",
+            "prisma"
+          ]
+        ],
+        "link": null
+      },
+      {
+        "id": "cita-ai",
+        "icons": [
+          "assets/portfolio/app-icons/cita-ai.webp"
+        ],
+        "title": "Cita AI",
+        "meta": "Lead Flutter developer · Jun 2023 – Nov 2025",
+        "body": "AI language tutor with live conversation and pronunciation scoring, in 28+ languages.",
+        "result": "Live on both stores. Deployments ran 80% faster once I automated them.",
+        "tags": [
+          [
+            "Flutter",
+            "flutter"
+          ],
+          [
+            "Riverpod",
+            null
+          ],
+          [
+            "Firebase",
+            "firebase"
+          ],
+          [
+            "WebSocket",
+            null
+          ]
+        ],
+        "link": {
+          "label": "citaspeak.com",
+          "url": "https://citaspeak.com"
+        }
+      },
+      {
+        "id": "dicamon",
+        "icons": [
+          "assets/portfolio/app-icons/dicamon.webp"
+        ],
+        "title": "Dicamon",
+        "meta": "Flutter developer · Jan – Jun 2023",
+        "body": "Study app for Vietnamese students. I built its word game.",
+        "result": "5M+ downloads for the app; the game drew 50K+ players in its first month.",
+        "tags": [
+          [
+            "Flutter",
+            "flutter"
+          ],
+          [
+            "Firebase",
+            "firebase"
+          ],
+          [
+            "Laravel",
+            "laravel"
+          ]
+        ],
+        "link": {
+          "label": "App Store",
+          "url": "https://apps.apple.com/vn/app/id1529833740"
+        }
+      },
+      {
+        "id": "side-projects",
+        "span": 2,
+        "icons": [
+          "assets/portfolio/app-icons/papercove.webp",
+          "assets/portfolio/app-icons/ferro.webp"
+        ],
+        "title": "Side projects",
+        "meta": "Solo developer · 2026",
+        "items": [
+          {
+            "icon": "assets/portfolio/app-icons/papercove.webp",
+            "name": "Papercove",
+            "body": "Document Q&A that runs on the phone, no server. Flutter · llama.cpp · Core ML"
+          },
+          {
+            "icon": "assets/portfolio/app-icons/ferro.webp",
+            "name": "Ferro",
+            "body": "Workout log with subscriptions. Flutter · Supabase · Next.js"
+          },
+          {
+            "monogram": "SF",
+            "name": "Shorts Forge",
+            "body": "Turns a full match into a narrated short. Python · Whisper · Claude · ffmpeg"
+          }
+        ]
+      }
+    ],
+    "outcomeLabel": "Outcome",
+    "roleLabel": "Role",
+    "timelineLabel": "Timeline",
+    "moreNote": "Nine more products, 2023 to now"
+  },
+  "tech": {
+    "ariaLabel": "Technologies I work with",
+    "pauseLabel": "Pause",
+    "playLabel": "Play",
+    "rows": [
+      [
+        [
+          "Flutter",
+          "flutter"
+        ],
+        [
+          "Dart",
+          "dart"
+        ],
+        [
+          "Kotlin",
+          "kotlin"
+        ],
+        [
+          "Swift",
+          "swift"
+        ],
+        [
+          "React",
+          "react"
+        ],
+        [
+          "Next.js",
+          "nextdotjs"
+        ],
+        [
+          "Vue",
+          "vuedotjs"
+        ],
+        [
+          "TypeScript",
+          "typescript"
+        ],
+        [
+          "Electron",
+          "electron"
+        ],
+        [
+          "Expo",
+          "expo"
+        ]
+      ],
+      [
+        [
+          "NestJS",
+          "nestjs"
+        ],
+        [
+          "Django",
+          "django"
+        ],
+        [
+          "Laravel",
+          "laravel"
+        ],
+        [
+          "Spring Boot",
+          "springboot"
+        ],
+        [
+          "PostgreSQL",
+          "postgresql"
+        ],
+        [
+          "Redis",
+          "redis"
+        ],
+        [
+          "Prisma",
+          "prisma"
+        ],
+        [
+          "Firebase",
+          "firebase"
+        ],
+        [
+          "Supabase",
+          "supabase"
+        ],
+        [
+          "Claude API",
+          "claude"
+        ],
+        [
+          "Docker",
+          "docker"
+        ],
+        [
+          "GitHub Actions",
+          "githubactions"
+        ]
+      ]
+    ]
+  },
+  "approach": {
+    "eyebrow": "Approach",
+    "headline": "One engineer, the whole path from screen to database.",
+    "layers": [
+      {
+        "name": "Mobile",
+        "body": "Flutter and native Android apps in the stores, with payments, push, scanning and printing."
+      },
+      {
+        "name": "Web",
+        "body": "Admin consoles, tills and booking sites that staff use all day."
+      },
+      {
+        "name": "Backend",
+        "body": "APIs, webhooks and integrations that stay correct when a partner retries or goes quiet."
+      },
+      {
+        "name": "AI",
+        "body": "Bots and pipelines on Claude, measured with eval sets before they reach a customer."
+      }
+    ],
+    "loop": {
+      "title": "Built with AI, held to tests",
+      "lead": "How a feature gets from ticket to production.",
+      "steps": [
+        {
+          "title": "Spec first",
+          "body": "The contract and the cases are written before any code."
+        },
+        {
+          "title": "Agents in parallel",
+          "body": "Each ticket gets its own worktree, across every repo it touches."
+        },
+        {
+          "title": "Tests decide",
+          "body": "Unit tests, eval sets and screen-by-screen comparison with the design."
+        },
+        {
+          "title": "Checked on a device",
+          "body": "A fault-injecting proxy replays the failures a real network produces."
+        }
+      ]
+    }
+  },
+  "experience": {
+    "eyebrow": "Experience",
+    "headline": "Where I have worked.",
+    "rows": [
+      {
+        "period": "Jan 2025 – now",
+        "org": "Burning Bros",
+        "role": "Software Engineer",
+        "body": "Client products for Korean and Vietnamese companies: Lotte Mart, Goobne, Play In The Box, Signal Saigon and more. Mobile first, then web, backend and AI."
+      },
+      {
+        "period": "Jun 2023 – Nov 2025",
+        "org": "Cita AI",
+        "role": "Lead Flutter Developer",
+        "body": "Led the app for an AI language tutor in 28+ languages, from architecture to store releases."
+      },
+      {
+        "period": "Jan – Jun 2023",
+        "org": "TIASA",
+        "role": "Flutter Developer",
+        "body": "Built the word game inside Dicamon, a study app with 5M+ downloads."
+      },
+      {
+        "period": "2019 – 2023",
+        "org": "Industrial University of Ho Chi Minh City",
+        "role": "Education",
+        "body": "Degree studies in Ho Chi Minh City."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "About",
+    "headline": "Away from the keyboard",
+    "paragraphs": [
+      "I’m Phu. I’m quiet when the work needs focus and talkative when the team needs it. Most weeks you’ll find me on a badminton court, on a trail or in the water. I’d rather be outdoors than anywhere else.",
+      "I take my time over decisions and read before I choose. What I learn I share, because a team that knows more ships better."
+    ],
+    "traits": [
+      {
+        "title": "Careful by default",
+        "body": "Research first, then commit."
+      },
+      {
+        "title": "Team player",
+        "body": "Happiest when knowledge moves around."
+      },
+      {
+        "title": "Steady under load",
+        "body": "Hard weeks are part of the job."
+      },
+      {
+        "title": "Respect first",
+        "body": "For older people, and for how others live."
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/portfolio/photos/about-kite-festival.webp",
+        "caption": "Kite festival",
+        "alt": "Phu standing in a seaside square under large kites and a Vietnamese flag",
+        "slot": "tall"
+      },
+      {
+        "src": "assets/portfolio/photos/about-badminton.webp",
+        "caption": "Badminton",
+        "alt": "Phu at a badminton court with a racket bag",
+        "slot": "small"
+      },
+      {
+        "src": "assets/portfolio/photos/about-trail.webp",
+        "caption": "On the trail",
+        "alt": "Phu on a forest trail with both arms raised",
+        "slot": "small"
+      },
+      {
+        "src": "assets/portfolio/photos/about-beach.webp",
+        "caption": "By the sea",
+        "alt": "Phu lying in shallow water on a wide beach",
+        "slot": "wide",
+        "focus": "50% 78%"
+      }
+    ]
+  },
+  "contact": {
+    "headline": "Have a product that needs to ship?",
+    "lead": "I’m based in Ho Chi Minh City and work with teams in Korea and Vietnam.",
+    "primaryCta": {
+      "label": "Email me",
+      "href": "links.email"
+    },
+    "secondaryCta": {
+      "label": "Download CV",
+      "href": "links.cv"
+    },
+    "footer": {
+      "copyright": "© 2026 Phu Nguyen",
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "links.github"
+        },
+        {
+          "label": "LinkedIn",
+          "href": "links.linkedin"
+        }
+      ]
+    }
+  },
+  "theme": {
+    "name": "Midnight Cobalt"
+  }
+}

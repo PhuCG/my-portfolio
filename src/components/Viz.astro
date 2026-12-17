@@ -1,0 +1,64 @@
+---
+import { techIcon } from '../lib/site';
+interface Props { viz: any }
+const { viz } = Astro.props;
+
+// Area chart geometry: 120 px tall, x in % of the width (HANDOFF §4.4).
+const H = 120, TOP = 10, BASE = H - 16;
+const pts: [number, number][] = viz.points ?? [];
+const X = (x: number) => x * 1000;
+const Y = (y: number) => BASE - y * (BASE - TOP);
+const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(' ');
+const area = pts.length
+  ? `${line} L${X(pts[pts.length - 1][0])},${BASE + 4} L${X(pts[0][0])},${BASE + 4} Z`
+  : '';
+const peak = pts.reduce((a, b) => (b[1] > a[1] ? b : a), pts[0] ?? [0, 0]);
+// Launch marker: middle of the first rising segment.
+let launch: [number, number] | null = null;
+if (viz.marker) {
+  let i = 1;
+  while (i < pts.length && pts[i][1] <= pts[i - 1][1]) i++;
+  if (i < pts.length) {
+    const a = pts[i - 1], b = pts[i];
+    launch = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  }
+}
+const maxBar = Math.max(...(viz.rows ?? [[0, 1]]).map((r: any) => r[1]));
+---
+<div class="viz">
+  <p class="lbl"><span>{viz.label}</span><span>{viz.note}</span></p>
+  {viz.type === 'system-map' && (
+    <ul class="sys">
+      {viz.nodes.map((n: any) => (
+        <li><img src={techIcon(n.icon)} alt="" width="16" height="16" loading="lazy" /><b>{n.name}</b><span>{n.layer}</span></li>
+      ))}
+    </ul>
+  )}
+  {viz.type === 'area-chart' && (
+    <div class="chart" role="img" aria-label={viz.alt}>
+      <svg viewBox={`0 0 1000 ${H}`} preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id={`g-${viz.label.length}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--accent)" stop-opacity=".35" />
+            <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={area} fill={`url(#g-${viz.label.length})`} />
+        <path d={line} fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+      </svg>
+      <i class="pk" style={`left:${peak[0] * 100}%;top:${Y(peak[1])}px`}></i>
+      {launch && <>
+        <i class="mk" style={`left:${launch[0] * 100}%;top:${Y(launch[1])}px`}></i>
+        <span class="mkl" style={`right:calc(${100 - launch[0] * 100}% + 6px);bottom:${H - Y(launch[1]) + 12}px`}>{viz.marker}</span>
+      </>}
+      {viz.axis.map((a: string, k: number) => <span class="ax" style={`left:${(k / viz.axis.length) * 100}%`}>{a}</span>)}
+    </div>
+  )}
+  {viz.type === 'bars' && (
+    <div class="bars">
+      {viz.rows.map(([label, value, on]: any) => (
+        <div><span>{label}</span><i class:list={[on && 'on']} style={`width:${(value / maxBar) * 100}%`}></i><b>{value}</b></div>
+      ))}
+    </div>
+  )}
+</div>

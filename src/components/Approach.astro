@@ -1,0 +1,22 @@
+---
+import { site } from '../lib/site';
+const a = site.approach;
+---
+<section id="approach">
+  <div class="wrap two">
+    <div class="rv">
+      <p class="eyebrow">{a.eyebrow}</p>
+      <h2>{a.headline}</h2>
+      <div class="layers">
+        {a.layers.map((l: any) => <div><b>{l.name}</b><p>{l.body}</p></div>)}
+      </div>
+    </div>
+    <div class="loop rv">
+      <h3>{a.loop.title}</h3>
+      <p>{a.loop.lead}</p>
+      <ol>
+        {a.loop.steps.map((s: any) => <li><div><b>{s.title}</b><span>{s.body}</span></div></li>)}
+      </ol>
+    </div>
+  </div>
+</section>

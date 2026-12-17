@@ -1,0 +1,23 @@
+---
+/** Phone frame (HANDOFF §4.4): metal body, black bezel, status bar, screen. */
+import Img from './Img.astro';
+interface Props {
+  src: string;
+  alt?: string;
+  frame?: 'graphite' | 'silver';
+  statusBar?: { bg: string; fg: string };
+  class?: string;
+  sizes: string;
+  eager?: boolean;
+}
+const { src, alt = '', frame = 'graphite', statusBar, class: cls, sizes, eager } = Astro.props;
+const vars = `--sb:${statusBar?.bg ?? '#fff'};--sbc:${statusBar?.fg ?? '#111'}`;
+---
+<div class:list={['phone', frame === 'silver' && 'silver', cls]}>
+  <div class="body">
+    <div class="scr" style={vars}>
+      <div class="sb" aria-hidden="true"><span>9:41</span><i></i></div>
+      <Img src={src} alt={alt} widths={[240, 400, 600]} sizes={sizes} eager={eager} />
+    </div>
+  </div>
+</div>

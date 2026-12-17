@@ -1,0 +1,38 @@
+---
+/**
+ * Responsive raster: one WebP per width (never wider than the source), so a
+ * phone downloads and decodes only what it shows.
+ */
+import { getImage } from 'astro:assets';
+import { raster } from '../lib/site';
+
+interface Props {
+  src: string;
+  alt?: string;
+  widths: number[];
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+  style?: string;
+}
+const { src, alt = '', widths, sizes, eager = false, class: cls, style } = Astro.props;
+const meta = raster(src);
+let ws = widths.filter((w) => w < meta.width);
+if (ws.length < widths.length) ws.push(meta.width);
+const img = await getImage({ src: meta, widths: ws, format: 'webp', quality: 82 });
+const fallbackW = ws[Math.min(1, ws.length - 1)];
+const h = Math.round((meta.height / meta.width) * fallbackW);
+---
+<img
+  src={img.src}
+  srcset={img.srcSet.attribute}
+  sizes={sizes}
+  width={fallbackW}
+  height={h}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={eager ? 'high' : undefined}
+  class={cls}
+  style={style}
+/>
