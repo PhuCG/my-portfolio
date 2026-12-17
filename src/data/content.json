@@ -103,7 +103,7 @@
     "cluster": {
       "browser": {
         "src": "assets/portfolio/projects/lotte-mart-web.webp",
-        "label": "Lotte Mart · DMS web"
+        "label": "Lotte Mart"
       },
       "phones": [
         {
@@ -213,7 +213,7 @@
           "layout": "browser+phone",
           "tone": "light",
           "side": "left",
-          "browserLabel": "Lotte Mart · DMS web",
+          "browserLabel": "Lotte Mart",
           "web": {
             "src": "assets/portfolio/projects/lotte-mart-web.webp",
             "alt": "Lotte Mart DMS web admin, order figures blurred"
