@@ -36,7 +36,7 @@ jobs:
         run: flutter pub get
 
       - name: Build Flutter Web
-        run: flutter build web --release
+        run: flutter build web --release --wasm
 
       - name: Upload Preview (Pull Request)
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository

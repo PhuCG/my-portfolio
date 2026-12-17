@@ -58,8 +58,12 @@ class _MarqueeState extends State<Marquee> with SingleTickerProviderStateMixin {
   }
 
   void _tick(Duration now) {
-    final dt = now - _last;
+    // Cap the step: after the ticker was muted off screen, `now` jumps.
+    var dt = now - _last;
     _last = now;
+    if (dt > const Duration(milliseconds: 100)) {
+      dt = const Duration(milliseconds: 16);
+    }
     if (!_running || _copyWidth == 0) return;
     setState(() {
       _progress = (_progress +

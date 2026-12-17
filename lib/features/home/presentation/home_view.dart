@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
 import '../../../core/theme/tokens.dart';
+import '../../../shared/ui/pause_offscreen.dart';
 import 'page_nav.dart';
 import 'sections/about_section.dart';
 import 'sections/approach_section.dart';
@@ -67,10 +68,10 @@ class _HomeViewState extends State<HomeView> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _anchor('hero', const HeroSection()),
+                      _anchor('hero', const PauseOffscreen(child: HeroSection())),
                       const ImpactSection(),
                       _anchor('work', const WorkSection()),
-                      const TechBand(),
+                      const PauseOffscreen(child: TechBand()),
                       _anchor('approach', const ApproachSection()),
                       _anchor('path', const ExperienceSection()),
                       _anchor('about', const AboutSection()),

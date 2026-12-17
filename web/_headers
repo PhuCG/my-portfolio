@@ -13,3 +13,10 @@
 
 /index.html
   Cache-Control: no-cache
+
+# Cross-origin isolation lets the Wasm renderer (skwasm) draw on a worker
+# thread instead of the page's main thread. Everything the page loads is
+# same-origin, so require-corp blocks nothing.
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp

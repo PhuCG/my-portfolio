@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'fit_image.dart';
 
 /// App icon: rounded 22% of the side, thin rgba(15,23,42,.08) outline.
 /// Decorative (the name is always shown next to it).
@@ -16,14 +17,7 @@ class AppIcon extends StatelessWidget {
     final r = BorderRadius.circular(size * 0.22);
     final img = ClipRRect(
       borderRadius: r,
-      child: Image.asset(
-        asset,
-        width: size,
-        height: size,
-        fit: BoxFit.cover,
-        filterQuality: FilterQuality.high,
-        excludeFromSemantics: true,
-      ),
+      child: FitImage(asset, width: size, height: size),
     );
     return ExcludeSemantics(
       child: Container(

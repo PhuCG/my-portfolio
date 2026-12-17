@@ -4,6 +4,7 @@ import '../../../../../core/motion.dart';
 import '../../../../../core/theme/tokens.dart';
 import '../../../../../shared/ui/interactive.dart';
 import '../../../data/content.dart';
+import '../../../../../shared/ui/fit_image.dart';
 
 /// About photo grid (HANDOFF §4.8): 3 columns (1.25 : 1 : 1) × 2 rows, gap
 /// 10, frame 1 : 0.86. `tall` spans both rows of column 1, the two `small`
@@ -95,11 +96,10 @@ class _Photo extends StatelessWidget {
               scale: hovered && !still ? 1.03 : 1,
               duration: still ? Duration.zero : Motion.lift,
               curve: Motion.ease,
-              child: Image.asset(
+              child: FitImage(
                 photo.s('src'),
-                fit: BoxFit.cover,
                 alignment: _focus(photo.so('focus')),
-                filterQuality: FilterQuality.high,
+                coverAspect: 3 / 4,
                 semanticLabel: photo.s('alt'),
               ),
             ),
