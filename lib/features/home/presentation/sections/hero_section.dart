@@ -1,195 +1,69 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:portfolio/core/design_system/app_color_scheme.dart';
-import 'package:portfolio/core/design_system/app_colors.dart';
-import 'package:portfolio/core/design_system/app_shadows.dart';
-import 'package:portfolio/core/design_system/app_spacing.dart';
-import 'package:portfolio/core/design_system/app_text_styles.dart';
-import 'package:portfolio/features/home/data/portfolio_data.dart';
-import 'package:portfolio/shared/widgets/gradient_text.dart';
-import 'package:portfolio/shared/widgets/perspective_grid.dart';
-import 'package:portfolio/shared/widgets/vapor_button.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/motion.dart';
+import '../../../../core/theme/tokens.dart';
+import '../../../../shared/ui/app_icon.dart';
+import '../../../../shared/ui/buttons.dart';
+import '../../../../shared/ui/eyebrow.dart';
+import '../../../../shared/ui/marquee.dart';
+import '../../../../shared/ui/section_shell.dart';
+import '../../data/content.dart';
+import '../page_nav.dart';
+import 'hero/halo.dart';
+import 'hero/hero_cluster.dart';
+import 'hero/text_utils.dart';
+
+/// Hero (HANDOFF §4.2): halo, text column + decorative device cluster, then
+/// the "Built for" strip.
 class HeroSection extends StatelessWidget {
   const HeroSection({super.key});
 
-  Future<void> _launch(String url) async {
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) await launchUrl(uri);
-  }
+  static const _halo = [
+    HaloSpec(rx: 900, ry: 440, fx: .92, fy: -.10, color: C.accentSoft),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final vc = context.vaporColors;
-    final size = MediaQuery.sizeOf(context);
-    final isDesktop = size.width >= 1024;
+    final w = MediaQuery.sizeOf(context).width;
+    final one = Bp.isLg(w);
 
-    // Use minHeight instead of fixed height so content can grow on small
-    // viewports rather than overflowing. On normal screens the hero still
-    // fills 100vh because of the minHeight constraint.
-    final verticalPad = size.height < 700 ? 40.0 : 80.0;
+    final Widget grid;
+    if (one) {
+      grid = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const _HeroText(),
+          const SizedBox(height: 40),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: const HeroCluster(),
+            ),
+          ),
+        ],
+      );
+    } else {
+      grid = const Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(flex: 102, child: _HeroText()),
+          SizedBox(width: 48),
+          Expanded(flex: 100, child: HeroCluster()),
+        ],
+      );
+    }
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(minHeight: size.height),
-      child: SizedBox(
-        width: double.infinity,
-        child: Stack(
+    return CustomPaint(
+      painter: const HaloPainter(_halo),
+      child: SectionShell(
+        padTop: 72,
+        padBottom: 0,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ── Floating sun orb ─────────────────────────────
-            Positioned(
-              top: size.height * 0.05,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: Container(
-                  width: 500,
-                  height: 500,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        vc.floatingSunFrom.withValues(alpha: 0.25),
-                        vc.floatingSunTo.withValues(alpha: 0.15),
-                        Colors.transparent,
-                      ],
-                      stops: const [0.0, 0.5, 1.0],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-
-            // ── Perspective grid at bottom ────────────────────
-            Positioned(
-              bottom: 0,
-              left: 0,
-              right: 0,
-              child: PerspectiveGrid(height: size.height * 0.45),
-            ),
-
-            // ── Main content ─────────────────────────────────
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppSpacing.maxWidthHero,
-                ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: verticalPad,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: isDesktop
-                        ? CrossAxisAlignment.start
-                        : CrossAxisAlignment.center,
-                    children: [
-                      // Eyebrow label
-                      Text(
-                            '>_ FLUTTER DEVELOPER',
-                            style: AppTextStyles.uiLabelBase.copyWith(
-                              color: vc.electricCyan,
-                              fontSize: 13,
-                              letterSpacing: 4,
-                            ),
-                          )
-                          .animate()
-                          .fadeIn(duration: 600.ms, delay: 100.ms)
-                          .slideY(begin: 0.3, duration: 500.ms),
-
-                      const SizedBox(height: 16),
-
-                      // Hero name — gradient fill
-                      GradientText(
-                            'PHU\nNGUYEN',
-                            style: isDesktop
-                                ? AppTextStyles.heroHeadlineBase
-                                : AppTextStyles.heroHeadlineMobile,
-                            textAlign: isDesktop
-                                ? TextAlign.left
-                                : TextAlign.center,
-                          )
-                          .animate()
-                          .fadeIn(duration: 800.ms, delay: 300.ms)
-                          .slideY(begin: 0.2, duration: 700.ms),
-
-                      const SizedBox(height: 20),
-
-                      // Subtitle
-                      Text(
-                        'SENIOR FLUTTER DEVELOPER\n& AI WORKFLOW SPECIALIST',
-                        style: AppTextStyles.uiLabelBase.copyWith(
-                          color: vc.electricCyan,
-                          fontSize: isDesktop ? 18 : 14,
-                          height: 1.7,
-                          shadows: AppShadows.cyanTextGlow,
-                        ),
-                        textAlign: isDesktop
-                            ? TextAlign.left
-                            : TextAlign.center,
-                      ).animate().fadeIn(duration: 600.ms, delay: 600.ms),
-
-                      const SizedBox(height: 16),
-
-                      // Tagline
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 560),
-                        child: Text(
-                          '"Architecting high-performance, production-ready mobile solutions with AI-enhanced efficiency."',
-                          style: AppTextStyles.bodyMediumBase.copyWith(
-                            color: vc.mutedText,
-                            fontStyle: FontStyle.italic,
-                          ),
-                          textAlign: isDesktop
-                              ? TextAlign.left
-                              : TextAlign.center,
-                        ),
-                      ).animate().fadeIn(duration: 600.ms, delay: 800.ms),
-
-                      SizedBox(height: size.height < 700 ? 20 : 40),
-
-                      // Stats row
-                      _StatsRow(
-                            stats: PortfolioData.stats,
-                            isDesktop: isDesktop,
-                          )
-                          .animate()
-                          .fadeIn(duration: 600.ms, delay: 900.ms)
-                          .slideY(begin: 0.2),
-
-                      SizedBox(height: size.height < 700 ? 20 : 40),
-
-                      // CTA buttons
-                      Wrap(
-                        spacing: 16,
-                        runSpacing: 12,
-                        alignment: isDesktop
-                            ? WrapAlignment.start
-                            : WrapAlignment.center,
-                        children: [
-                          VaporButton(
-                            label: 'EXPLORE PROJECTS',
-                            variant: VaporButtonVariant.primary,
-                            onPressed: () {},
-                          ),
-                          VaporButton(
-                            label: 'DOWNLOAD CV',
-                            variant: VaporButtonVariant.secondary,
-                          onPressed: () => _launch(PortfolioData.email),
-                          ),
-                          VaporButton(
-                            label: 'GITHUB →',
-                            variant: VaporButtonVariant.ghost,
-                            onPressed: () => _launch(PortfolioData.githubUrl),
-                          ),
-                        ],
-                      ).animate().fadeIn(duration: 600.ms, delay: 1100.ms),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            grid,
+            const SizedBox(height: 64),
+            const _Clients(),
           ],
         ),
       ),
@@ -197,70 +71,129 @@ class HeroSection extends StatelessWidget {
   }
 }
 
-class _StatsRow extends StatelessWidget {
-  const _StatsRow({required this.stats, required this.isDesktop});
-
-  final Map<String, String> stats;
-  final bool isDesktop;
+class _HeroText extends StatelessWidget {
+  const _HeroText();
 
   @override
   Widget build(BuildContext context) {
-    final entries = stats.entries.toList();
-    return Wrap(
-      spacing: 16,
-      runSpacing: 12,
-      alignment: isDesktop ? WrapAlignment.start : WrapAlignment.center,
-      children: entries
-          .map((e) => _StatCard(value: e.key, label: e.value))
-          .toList(),
+    final w = MediaQuery.sizeOf(context).width;
+    final hero = site.m('hero');
+    final lead = T.lead(w);
+    final primary = hero.m('primaryCta');
+    final secondary = hero.mo('secondaryCta');
+    final secondaryUrl = resolveHref(secondary?.so('href'));
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Eyebrow(hero.s('eyebrow')),
+        const SizedBox(height: 16),
+        Semantics(
+          header: true,
+          headingLevel: 1,
+          child: BalancedText(hero.s('headline'), style: T.h1(w)),
+        ),
+        const SizedBox(height: 24),
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: chWidth(context, lead) * 56),
+          child: Text(hero.s('lead'), style: lead),
+        ),
+        const SizedBox(height: 34),
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            PillButton(
+              label: primary.s('label'),
+              onTap: () => PageNav.scrollTo(context, primary.s('target')),
+            ),
+            if (secondary != null && secondaryUrl != null)
+              PillButton(
+                label: secondary.s('label'),
+                variant: PillVariant.outline,
+                url: secondaryUrl,
+              ),
+          ],
+        ),
+        const SizedBox(height: 34),
+        Wrap(
+          spacing: 22,
+          runSpacing: 22,
+          children: [
+            for (final q in hero.lm('quick'))
+              Text.rich(
+                TextSpan(children: [
+                  TextSpan(
+                    text: q.s('value'),
+                    style: T.style(14.5, weight: 500, color: C.ink),
+                  ),
+                  TextSpan(
+                    text: RegExp(r'^[:;,.]').hasMatch(q.s('label'))
+                        ? q.s('label')
+                        : ' ${q.s('label')}',
+                  ),
+                ]),
+                style: T.style(14.5, height: 1.55, color: C.ink3),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
 
-class _StatCard extends StatelessWidget {
-  const _StatCard({required this.value, required this.label});
-
-  final String value;
-  final String label;
+/// "Built for" strip: fixed label + 42 s marquee with faded edges; a centred
+/// Wrap with reduced motion.
+class _Clients extends StatelessWidget {
+  const _Clients();
 
   @override
   Widget build(BuildContext context) {
-    final vc = context.vaporColors;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      decoration: BoxDecoration(
-        color: vc.glassPanel,
-        border: Border(
-          top: BorderSide(color: vc.hotMagenta, width: 2),
-          left: BorderSide(color: vc.defaultBorder, width: 1),
-          right: BorderSide(color: vc.defaultBorder, width: 1),
-          bottom: BorderSide(color: vc.defaultBorder, width: 1),
+    final hero = site.m('hero');
+    final items = [
+      for (final c in hero.lm('clients'))
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppIcon(c.s('icon'), size: 30),
+            const SizedBox(width: 9),
+            Text(c.s('name'), style: T.style(16, weight: 500, color: C.ink2)),
+          ],
         ),
+    ];
+    final still = reducedMotion(context);
+
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 18),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: C.line)),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: Row(
+        // The wrapped (reduced motion) list can be several rows tall: keep the
+        // label level with the first row.
+        crossAxisAlignment:
+            still ? CrossAxisAlignment.start : CrossAxisAlignment.center,
         children: [
-          ShaderMask(
-            blendMode: BlendMode.srcIn,
-            shaderCallback: (b) => AppColors.sunsetGradient.createShader(
-              Rect.fromLTWH(0, 0, b.width, b.height),
-            ),
-            child: Text(
-              value,
-              style: AppTextStyles.sectionHeadingBase.copyWith(
-                color: Colors.white,
-                fontSize: 32,
-                letterSpacing: 0,
-              ),
-            ),
+          Padding(
+            padding: EdgeInsets.only(top: still ? 4 : 0),
+            child:
+                Text(hero.s('clientsLabel'), style: T.style(14, color: C.ink3)),
           ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: AppTextStyles.captionBase.copyWith(
-              color: vc.mutedText,
-              letterSpacing: 1.5,
-            ),
+          const SizedBox(width: 24),
+          Expanded(
+            child: still
+                ? Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 40,
+                    runSpacing: 14,
+                    children: items,
+                  )
+                : Marquee(
+                    height: 30,
+                    loop: const Duration(seconds: 42),
+                    gap: 40,
+                    children: items,
+                  ),
           ),
         ],
       ),

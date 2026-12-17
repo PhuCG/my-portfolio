@@ -57,3 +57,6 @@ app.*.map.json
 .env*.local
 
 my_cv/
+
+# Originals kept locally only (site uses the .webp copies)
+assets/portfolio/photos/*.jpg

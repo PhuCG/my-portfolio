@@ -1,11 +1,11 @@
 {
-    "name": "portfolio",
-    "short_name": "portfolio",
+    "name": "Phu Nguyen — Software Engineer",
+    "short_name": "Phu Nguyen",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#070A12",
-    "theme_color": "#070A12",
-    "description": "Nguyen Trong Phu | Flutter Developer Portfolio",
+    "background_color": "#FAFAF7",
+    "theme_color": "#2952F5",
+    "description": "Software engineer in Ho Chi Minh City building mobile apps, web consoles and the backends behind them, with AI in the workflow.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
