@@ -60,3 +60,8 @@ my_cv/
 
 # Originals kept locally only (site uses the .webp copies)
 assets/portfolio/photos/*.jpg
+
+# Astro / Node
+node_modules/
+dist/
+.astro/

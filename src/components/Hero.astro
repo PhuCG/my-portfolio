@@ -1,0 +1,51 @@
+---
+import { site, href } from '../lib/site';
+import Browser from './Browser.astro';
+import Phone from './Phone.astro';
+import Icon from './Icon.astro';
+const h = site.hero;
+const c = h.cluster;
+const cv = href(h.secondaryCta.href);
+---
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="grid">
+      <div class="intro">
+        <p class="eyebrow">{h.eyebrow}</p>
+        <h1>{h.headline}</h1>
+        <p class="lead">{h.lead}</p>
+        <div class="cta">
+          <a class="btn primary" href={`#${h.primaryCta.target}`}>{h.primaryCta.label}</a>
+          {cv && <a class="btn" href={cv} download>{h.secondaryCta.label}</a>}
+        </div>
+        <p class="quick">
+          {h.quick.map((q: any) => <span><b>{q.value}</b>{q.label.startsWith(':') ? '' : ' '}{q.label}</span>)}
+        </p>
+      </div>
+      <div class="cluster" aria-hidden="true">
+        <Browser src={c.browser.src} label={c.browser.label} sizes="(max-width: 980px) 86vw, 470px" eager />
+        {c.phones.map((p: any, i: number) => (
+          <Phone src={p.src} frame={p.frame} statusBar={p.statusBar} class={`p${i + 1}`} sizes="(max-width: 980px) 26vw, 150px" eager />
+        ))}
+        {c.chips.map((ch: any, i: number) => (
+          <div class={`float-chip c${i + 1}`}>
+            {ch.icon ? <Icon src={ch.icon} size={34} /> : <span class="dot">{ch.badge}</span>}
+            <span><b>{ch.value}</b>{ch.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="clients">
+      <span>{h.clientsLabel}</span>
+      <div class="mq">
+        <div class="track">
+          {[false, true].map((dup) => (
+            <div class="set" aria-hidden={dup ? 'true' : undefined}>
+              {h.clients.map((x: any) => <b><Icon src={x.icon} size={30} />{x.name}</b>)}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

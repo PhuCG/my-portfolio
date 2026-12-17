@@ -1,0 +1,16 @@
+---
+import { site, techIcon } from '../lib/site';
+const t = site.tech;
+---
+<div class="band" id="band" role="region" aria-label={t.ariaLabel}>
+  {t.rows.map((r: any) => (
+    <div class="track">
+      {[false, true].map((dup) => (
+        <div class="set" aria-hidden={dup ? 'true' : undefined}>
+          {r.map(([n, s]: [string, string]) => <span class="tk"><img src={techIcon(s)} alt="" width="20" height="20" loading="lazy" />{n}</span>)}
+        </div>
+      ))}
+    </div>
+  ))}
+  <button type="button" id="pause" aria-pressed="false" data-pause={t.pauseLabel} data-play={t.playLabel}>{t.pauseLabel}</button>
+</div>

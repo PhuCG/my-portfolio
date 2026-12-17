@@ -1,0 +1,25 @@
+---
+import { site } from '../lib/site';
+import Img from './Img.astro';
+const a = site.about;
+---
+<section class="about" id="about">
+  <div class="wrap two">
+    <div class="photos rv">
+      {a.photos.map((p: any) => (
+        <figure class={p.slot}>
+          <Img src={p.src} alt={p.alt} widths={[360, 560, 800, 1050]} sizes={p.slot === 'wide' ? '(max-width: 980px) 62vw, 330px' : '(max-width: 980px) 38vw, 200px'} style={p.focus ? `object-position:${p.focus}` : undefined} />
+          <figcaption>{p.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="bio rv">
+      <p class="eyebrow">{a.eyebrow}</p>
+      <h2>{a.headline}</h2>
+      {a.paragraphs.map((t: string) => <p>{t}</p>)}
+      <div class="traits">
+        {a.traits.map((t: any) => <div><b>{t.title}</b><span>{t.body}</span></div>)}
+      </div>
+    </div>
+  </div>
+</section>

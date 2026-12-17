@@ -1,0 +1,9 @@
+---
+import { techIcon } from '../lib/site';
+interface Props { tags: [string, string | null][] }
+const { tags } = Astro.props;
+---
+{tags.map(([name, slug]) => {
+  const icon = techIcon(slug);
+  return <span class="tag">{icon && <img src={icon} alt="" width="13" height="13" loading="lazy" />}{name}</span>;
+})}

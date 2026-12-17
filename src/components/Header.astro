@@ -1,0 +1,13 @@
+---
+import { site } from '../lib/site';
+const h = site.header;
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>{h.brand}</a>
+    <nav aria-label="Sections">
+      {h.nav.map((n: any) => <a class="nav-link" href={`#${n.target}`}>{n.label}</a>)}
+      <a class="btn" href={`#${h.cta.target}`}>{h.cta.label}</a>
+    </nav>
+  </div>
+</header>

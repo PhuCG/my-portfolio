@@ -1,0 +1,25 @@
+---
+import { site, href } from '../lib/site';
+const c = site.contact;
+const cv = href(c.secondaryCta.href);
+---
+<div class="contact">
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">{c.headline}</h2>
+      <p class="lead">{c.lead}</p>
+      <div class="cta">
+        <a class="btn primary" href={href(c.primaryCta.href)}>{c.primaryCta.label}</a>
+        {cv && <a class="btn" href={cv} download>{c.secondaryCta.label}</a>}
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="wrap">
+      <div class="foot-in">
+        <span>{c.footer.copyright}</span>
+        <span>{c.footer.links.map((l: any) => <a href={href(l.href)} target="_blank" rel="noopener">{l.label}</a>)}</span>
+      </div>
+    </div>
+  </footer>
+</div>

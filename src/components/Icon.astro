@@ -1,0 +1,7 @@
+---
+/** App icon (decorative: the name always sits next to it). */
+import Img from './Img.astro';
+interface Props { src: string; size: number; class?: string; eager?: boolean }
+const { src, size, class: cls, eager } = Astro.props;
+---
+<Img src={src} widths={[size * 2, size * 3]} sizes={`${size}px`} class={['ico', cls].filter(Boolean).join(' ')} style={`width:${size}px;height:${size}px`} eager={eager} />

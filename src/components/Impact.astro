@@ -1,0 +1,25 @@
+---
+import { site } from '../lib/site';
+import Icon from './Icon.astro';
+const im = site.impact;
+---
+<section class="impact" aria-label={im.label}>
+  <div class="wrap">
+    <p class="lbl">{im.label}</p>
+    <div class="nums">
+      {im.items.map((it: any) => (
+        <div class="rv">
+          <p class="num">
+            {it.countUp
+              ? <span data-count={it.value}>{it.value}</span>
+              : it.value.includes('→')
+                ? <>{it.value.split('→')[0]}<i>→</i>{it.value.split('→')[1]}</>
+                : it.value}{it.suffix && <i>{it.suffix}</i>}
+          </p>
+          <p class="desc">{it.label}</p>
+          <p class="src"><Icon src={it.icon} size={22} />{it.source}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
