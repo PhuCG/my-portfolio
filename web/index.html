@@ -76,6 +76,18 @@
   <div id="loading" role="status" aria-live="polite"><i aria-hidden="true"></i>Phu Nguyen — loading…</div>
   <noscript>Phu Nguyen — Software Engineer. This site needs JavaScript.</noscript>
   <script>
+    // Flutter injects a viewport meta with user-scalable=no; keep zoom
+    // available (WCAG 1.4.4).
+    (function () {
+      var fix = function () {
+        document.querySelectorAll('meta[name="viewport"]').forEach(function (m) {
+          if (/user-scalable=no|maximum-scale=1/.test(m.content)) {
+            m.content = 'width=device-width, initial-scale=1.0';
+          }
+        });
+      };
+      new MutationObserver(fix).observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ['content'] });
+    })();
     window.addEventListener('flutter-first-frame', function () {
       var el = document.getElementById('loading');
       if (el) el.remove();
