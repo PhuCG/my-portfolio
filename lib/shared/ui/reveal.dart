@@ -75,6 +75,8 @@ class _RevealState extends State<Reveal> {
         curve: Curves.easeOutCubic,
         builder: (_, t, c) => Opacity(
           opacity: t,
+          // Screen readers must reach content that has not faded in yet.
+          alwaysIncludeSemantics: true,
           child: Transform.translate(offset: Offset(0, 18 * (1 - t)), child: c),
         ),
         child: widget.child,

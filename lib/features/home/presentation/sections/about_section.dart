@@ -81,6 +81,7 @@ class _Bio extends StatelessWidget {
         const SizedBox(height: 16),
         Semantics(
           header: true,
+          headingLevel: 2,
           child: BalancedText(data.s('headline'), style: T.h2(width)),
         ),
         for (var i = 0; i < paragraphs.length; i++) ...[

@@ -42,6 +42,7 @@ class WorkSection extends StatelessWidget {
                   const SizedBox(height: 16),
                   Semantics(
                     header: true,
+                    headingLevel: 2,
                     child: Text(work.s('headline'), style: T.h2(w)),
                   ),
                 ],

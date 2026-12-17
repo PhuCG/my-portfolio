@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import '../../../core/theme/tokens.dart';
 import 'page_nav.dart';
@@ -56,26 +57,40 @@ class _HomeViewState extends State<HomeView> {
               child: SingleChildScrollView(
                 controller: _scroll,
                 padding: const EdgeInsets.only(top: Layout.headerHeight),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _anchor('hero', const HeroSection()),
-                    const ImpactSection(),
-                    _anchor('work', const WorkSection()),
-                    const TechBand(),
-                    _anchor('approach', const ApproachSection()),
-                    _anchor('path', const ExperienceSection()),
-                    _anchor('about', const AboutSection()),
-                    _anchor('contact', const ContactSection()),
-                  ],
+                // Landmarks for assistive tech: <main> and <nav>.
+                child: Semantics(
+                  // Read after the header whatever the scroll position.
+                  sortKey: const OrdinalSortKey(1),
+                  role: SemanticsRole.main,
+                  container: true,
+                  explicitChildNodes: true,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _anchor('hero', const HeroSection()),
+                      const ImpactSection(),
+                      _anchor('work', const WorkSection()),
+                      const TechBand(),
+                      _anchor('approach', const ApproachSection()),
+                      _anchor('path', const ExperienceSection()),
+                      _anchor('about', const AboutSection()),
+                      _anchor('contact', const ContactSection()),
+                    ],
+                  ),
                 ),
               ),
             ),
-            const Positioned(
+            Positioned(
               top: 0,
               left: 0,
               right: 0,
-              child: HeaderBar(),
+              child: Semantics(
+                sortKey: const OrdinalSortKey(0),
+                role: SemanticsRole.navigation,
+                container: true,
+                explicitChildNodes: true,
+                child: const HeaderBar(),
+              ),
             ),
           ],
         ),

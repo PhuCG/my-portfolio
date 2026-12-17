@@ -29,6 +29,7 @@ class ExperienceSection extends StatelessWidget {
           const SizedBox(height: 16),
           Semantics(
             header: true,
+            headingLevel: 2,
             child: BalancedText(d.s('headline'), style: T.h2(w)),
           ),
           const SizedBox(height: 32),

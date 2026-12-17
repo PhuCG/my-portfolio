@@ -39,7 +39,18 @@ class _InteractiveState extends State<Interactive> {
       enabled: widget.onTap != null,
       mouseCursor: widget.onTap != null ? widget.cursor : MouseCursor.defer,
       onShowHoverHighlight: (v) => setState(() => _hover = v),
-      onShowFocusHighlight: (v) => setState(() => _focus = v),
+      onShowFocusHighlight: (v) {
+        setState(() => _focus = v);
+        // Keyboard focus must never sit off-screen or under the header.
+        if (v) {
+          Scrollable.ensureVisible(
+            context,
+            alignment: .5,
+            duration: const Duration(milliseconds: 200),
+            curve: Motion.ease,
+          );
+        }
+      },
       actions: {
         ActivateIntent: CallbackAction<ActivateIntent>(
           onInvoke: (_) {

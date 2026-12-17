@@ -60,6 +60,7 @@ class ContactSection extends StatelessWidget {
                       BoxConstraints(maxWidth: _chWidth(h2Style, 14)),
                   child: Semantics(
                     header: true,
+                    headingLevel: 2,
                     child: BalancedText(d.s('headline'), style: h2Style),
                   ),
                 ),

@@ -126,6 +126,7 @@ class _TextColumn extends StatelessWidget {
                 children: [
                   Semantics(
                     header: true,
+                    headingLevel: 3,
                     child: Text(p.s('title'), style: h3),
                   ),
                   Text(p.s('subtitle'),
