@@ -1,0 +1,4 @@
+# Build scripts pnpm may run: wrangler's bundler and Workers runtime binary.
+allowBuilds:
+  esbuild: true
+  workerd: true
