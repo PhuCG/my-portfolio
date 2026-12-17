@@ -6,6 +6,7 @@ import '../../../../../core/theme/tokens.dart';
 import '../../../../../shared/ui/device_frames.dart';
 import '../../../../../shared/ui/interactive.dart';
 import '../../../data/content.dart';
+import '../../../../../shared/ui/fit_image.dart';
 
 /// Device stage of a featured project (HANDOFF §4.4): aspect 16 : 12.2,
 /// radius 10, `visual.stageColor` background, optional accent glow, then the
@@ -239,13 +240,7 @@ class PrintedSlip extends StatelessWidget {
         clipper: const _ZigZagClipper(),
         child: ColoredBox(
           color: C.surface,
-          child: Image.asset(
-            image,
-            width: double.infinity,
-            fit: BoxFit.fitWidth,
-            filterQuality: FilterQuality.high,
-            excludeFromSemantics: true,
-          ),
+          child: FitImage(image, fit: BoxFit.fitWidth),
         ),
       ),
     );

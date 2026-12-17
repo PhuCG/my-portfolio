@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/tokens.dart';
@@ -21,12 +19,12 @@ class HeaderBar extends StatelessWidget {
     final header = site.m('header');
     final cta = header.m('cta');
 
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-        child: DecoratedBox(
+    // No backdrop blur: on the web it re-blurs the page under the bar on
+    // every scrolled frame. A near-opaque fill looks the same at rest.
+    return RepaintBoundary(
+      child: DecoratedBox(
           decoration: BoxDecoration(
-            color: C.bg.withValues(alpha: .88),
+            color: C.bg.withValues(alpha: .96),
             border: const Border(bottom: BorderSide(color: C.line)),
           ),
           child: SectionShell(
@@ -64,7 +62,6 @@ class HeaderBar extends StatelessWidget {
             ),
           ),
         ),
-      ),
     );
   }
 }

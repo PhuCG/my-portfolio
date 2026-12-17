@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../core/theme/tokens.dart';
+import 'fit_image.dart';
 
 /// Device frames shared by the hero cluster and the project stages
 /// (HANDOFF §4.4). Every frame sizes itself from the width its parent gives
@@ -108,12 +109,9 @@ class PhoneFrame extends StatelessWidget {
                   children: [
                     _StatusBar(w: w, fg: statusFg),
                     Expanded(
-                      child: Image.asset(
+                      child: FitImage(
                         image,
-                        fit: BoxFit.cover,
                         alignment: Alignment.topCenter,
-                        filterQuality: FilterQuality.high,
-                        excludeFromSemantics: true,
                       ),
                     ),
                   ],
@@ -265,13 +263,7 @@ class BrowserFrame extends StatelessWidget {
             ),
             AspectRatio(
               aspectRatio: 16 / 9.6,
-              child: Image.asset(
-                image,
-                fit: BoxFit.cover,
-                alignment: Alignment.topLeft,
-                filterQuality: FilterQuality.high,
-                excludeFromSemantics: true,
-              ),
+              child: FitImage(image, alignment: Alignment.topLeft),
             ),
           ],
         ),
@@ -318,13 +310,7 @@ class TabletFrame extends StatelessWidget {
             padding: EdgeInsets.all(w * .026),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(w * .012),
-              child: Image.asset(
-                image,
-                fit: BoxFit.cover,
-                alignment: Alignment.topLeft,
-                filterQuality: FilterQuality.high,
-                excludeFromSemantics: true,
-              ),
+              child: FitImage(image, alignment: Alignment.topLeft),
             ),
           ),
         );
